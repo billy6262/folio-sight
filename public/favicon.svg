@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="AD monogram">
+  <rect width="64" height="64" rx="14" fill="#0d2136" />
+  <path d="M6 46c6.5 0 6.5-5 13-5s6.5 5 13 5 6.5-5 13-5 6.5 5 13 5" fill="none" stroke="#14a48f" stroke-width="3.5" stroke-linecap="round" opacity="0.55" />
+  <text x="32" y="36" text-anchor="middle" font-family="Inter, system-ui, sans-serif" font-size="26" font-weight="700" fill="#ffffff">AD</text>
+</svg>

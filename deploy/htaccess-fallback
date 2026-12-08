@@ -1,0 +1,19 @@
+# Only needed if you would rather not edit the vhost. Rename to `.htaccess`
+# and drop it in the document root, and set `AllowOverride All` on the
+# directory. The vhost version in amdorchak-top.conf is preferred — it avoids a
+# per-request .htaccess lookup on every asset.
+
+RewriteEngine On
+RewriteCond %{REQUEST_FILENAME} -f [OR]
+RewriteCond %{REQUEST_FILENAME} -d
+RewriteRule ^ - [L]
+RewriteRule ^ /index.html [L]
+
+<IfModule mod_headers.c>
+    <FilesMatch "\.(js|css|woff2|png|jpg|webp|svg)$">
+        Header set Cache-Control "public, max-age=31536000, immutable"
+    </FilesMatch>
+    <Files "index.html">
+        Header set Cache-Control "no-cache, must-revalidate"
+    </Files>
+</IfModule>

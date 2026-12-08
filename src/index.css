@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  /* Sticky header clearance for in-page anchor targets. */
+  [id] {
+    scroll-margin-top: 5.5rem;
+  }
+
+  body {
+    @apply bg-white text-navy-900 antialiased;
+    @apply dark:bg-navy-950 dark:text-navy-100;
+  }
+
+  :focus-visible {
+    @apply outline-none ring-2 ring-surf-500 ring-offset-2 ring-offset-white dark:ring-offset-navy-950;
+  }
+
+  ::selection {
+    @apply bg-surf-300/40;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+
+  /* Card surface used by project cards, panels, and callouts. */
+  .surface {
+    @apply rounded-2xl border border-navy-200 bg-white;
+    @apply dark:border-navy-800 dark:bg-navy-900/60;
+  }
+
+  .link-underline {
+    @apply text-surf-700 underline decoration-surf-400 underline-offset-4 transition-colors;
+    @apply hover:text-surf-600 hover:decoration-surf-600;
+    @apply dark:text-surf-300 dark:decoration-surf-600 dark:hover:text-surf-200;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

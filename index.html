@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+
+    <title>Andrew Dorchak — Software Developer</title>
+    <meta
+      name="description"
+      content="Software developer in Seattle. Machine learning, full-stack web, embedded systems, and the self-hosted infrastructure it all runs on."
+    />
+    <link rel="canonical" href="https://amdorchak.top/" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://amdorchak.top/" />
+    <meta property="og:title" content="Andrew Dorchak — Software Developer" />
+    <meta
+      property="og:description"
+      content="Machine learning, full-stack web, embedded systems, and the self-hosted infrastructure it all runs on."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content="#071523" />
+
+    <!--
+      Applies the stored theme before first paint so a light-mode visitor never
+      sees a dark flash. Kept inline and dependency-free on purpose.
+    -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("theme");
+          var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+          var useDark = stored ? stored === "dark" : !prefersLight;
+          document.documentElement.classList.toggle("dark", useDark);
+        } catch (e) {
+          /* localStorage unavailable — keep the dark default from the class above */
+        }
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
